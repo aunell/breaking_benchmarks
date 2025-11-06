@@ -1,0 +1,30 @@
+experiment:
+  name: xgboost_qwen05b_medmcqa_only
+  seed: 42
+  output_dir: results/2025-11-04
+embedding:
+  model_name: Qwen/Qwen2-0.5B
+  batch_size: 16
+  max_length: 2048
+evaluation:
+  model_name: meta-llama/Llama-3.1-8B-Instruct
+  batch_size: 1
+  max_new_tokens: 10
+predictor:
+  type: xgboost
+  logistic_regression: {}
+  xgboost:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+logging:
+  level: INFO
+  save_logs: true
+data:
+  dataset: openlifescienceai/medmcqa
+  subset: ""
+  split: validation
+  max_samples: null
+  test_size: 0.2
